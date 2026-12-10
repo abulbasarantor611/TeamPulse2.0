@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String     @id @default(cuid())
+  name        String
+  description String     @default("")
+  startDate   DateTime   @default(now())
+  tasks       Task[]
+  scenarios   Scenario[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Task {
+  id           String           @id @default(cuid())
+  projectId    String
+  project      Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title        String
+  description  String           @default("")
+  durationDays Int              @default(1)
+  owner        String           @default("Engineering")
+  category     String           @default("Development")
+  riskFactor   String           @default("MEDIUM")
+  status       String           @default("PLANNED")
+  predecessors TaskDependency[] @relation("DependentTask")
+  successors   TaskDependency[] @relation("PredecessorTask")
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model TaskDependency {
+  id            String   @id @default(cuid())
+  taskId        String
+  predecessorId String
+  task          Task     @relation("DependentTask", fields: [taskId], references: [id], onDelete: Cascade)
+  predecessor   Task     @relation("PredecessorTask", fields: [predecessorId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+
+  @@unique([taskId, predecessorId])
+}
+
+model Scenario {
+  id            String   @id @default(cuid())
+  projectId     String
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name          String
+  notes         String   @default("")
+  delaysJson    String   @default("{}")
+  totalDays     Int      @default(0)
+  baselineDays  Int      @default(0)
+  criticalCount Int      @default(0)
+  riskScore     Int      @default(0)
+  isBaseline    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
