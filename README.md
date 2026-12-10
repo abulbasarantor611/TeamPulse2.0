@@ -7,7 +7,7 @@ TeamPulse is a web-based project planning and simulation system that helps teams
 - **Styling:** Tailwind CSS
 - **Database & ORM:** PostgreSQL + Prisma ORM (runs out-of-the-box with an embedded local PostgreSQL engine persisted in `.pgdata/`, or connects to any external PostgreSQL server via `DATABASE_URL` + `USE_EXTERNAL_DB=true`)
 
-## Quick Start (University Demo / Localhost)
+## Quick Start ( Demo / Localhost)
 
 1. Install dependencies (already installed if set up):
    ```bash
